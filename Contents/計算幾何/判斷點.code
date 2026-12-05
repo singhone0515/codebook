@@ -13,7 +13,7 @@ double PtSegDist(Pt p,Line l){//求點線距
     return min(ans,
                abs(cross(p,l.a,l.b))/abs(l.a-l.b));
 }
-int PtSide(Pt p,Line l){
+int PtSide(Pt p,Line l){//在直線哪側 1 0 -1 左上右
     return sgn(cross(l.a,l.b,p));
 }
 bool isInter(Line l1,Line l2){ //線段相交
@@ -26,17 +26,19 @@ bool isInter(Line l1,Line l2){ //線段相交
 int inPoly(Pt p,vector<Pt> &vec){//在多邊形中
     int n=vec.size();
     int cnt=0;
-
     for(int i=0;i<n;i++){
         Pt a=vec[i];
         Pt b=vec[(i+1)%n];
-
         if(PtOnSeg(p,{a,b})) return 1;
-
         if((sgn(a.y-p.y)==1)^(sgn(b.y-p.y)==1)){
             cnt+=sgn(cross(a,b,p));
         }
     }
-
     return (cnt==0)?0:2;
 }//(0,1,2)->(外,線,內)
+ld area(const vector<Pt> &p){ // 鞋帶公式
+    int n=p.size();
+    ld sum=0;
+    for(int i=0;i<n;i++) sum+=(p[i]^p[(i+1)%n]);
+    return abs(sum)/2;
+}
