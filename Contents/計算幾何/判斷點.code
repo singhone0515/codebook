@@ -1,27 +1,23 @@
-auto cross(Pt a,Pt b,Pt c){return (b-a)^(c-a);}
-auto dot(Pt a,Pt b,Pt c){return (b-a)*(c-a);}
-double dis(Pt p){return sqrt(p*p);}
-struct Line{Pt a,b;};
 bool PtOnSeg(Pt p,Line l){ //判斷在線段上
-    return sgn(cross(l.a,l.b,p))==0 && 
-           sgn(dot(p,l.a,l.b))<=0;
+    return sgn(cross(l.s,l.e,p))==0 && 
+           sgn(dot(p,l.s,l.e))<=0;
 }
-double PtSegDist(Pt p,Line l){//求點線距
-    double ans=min(abs(p-l.a),abs(p-l.b));
-    if(sgn(dot(l.a,l.b,p))<0) return ans;
-    if(sgn(dot(l.b,l.a,p))<0) return ans;
+ld PtSegDist(Pt p,Line l){//求點線距
+    ld ans=min(norm(p-l.s),norm(p-l.e));
+    if(sgn(dot(l.s,l.e,p))<0) return ans;
+    if(sgn(dot(l.e,l.s,p))<0) return ans;
     return min(ans,
-               abs(cross(p,l.a,l.b))/abs(l.a-l.b));
+               abs(cross(p,l.s,l.e))/norm(l.s-l.e));
 }
 int PtSide(Pt p,Line l){//在直線哪側 1 0 -1 左上右
-    return sgn(cross(l.a,l.b,p));
+    return sgn(cross(l.s,l.e,p));
 }
 bool isInter(Line l1,Line l2){ //線段相交
-    if(PtOnSeg(l2.a,l1) || PtOnSeg(l2.b,l1) ||
-       PtOnSeg(l1.a,l2) || PtOnSeg(l1.b,l2)) 
+    if(PtOnSeg(l2.s,l1) || PtOnSeg(l2.e,l1) ||
+       PtOnSeg(l1.s,l2) || PtOnSeg(l1.e,l2)) 
        return 1;
-    return PtSide(l2.a,l1)*PtSide(l2.b,l1)<0 &&
-           PtSide(l1.a,l2)*PtSide(l1.b,l2)<0;
+    return PtSide(l2.s,l1)*PtSide(l2.e,l1)<0 &&
+           PtSide(l1.s,l2)*PtSide(l1.e,l2)<0;
 }
 int inPoly(Pt p,vector<Pt> &vec){//在多邊形中
     int n=vec.size();
