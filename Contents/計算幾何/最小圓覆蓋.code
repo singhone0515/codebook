@@ -1,6 +1,6 @@
 Circle diameter(Pt a,Pt b){ //ab 為直徑建圓
     return Circle((a+b)/2,norm(a-b)/2);}
-Circle circumcircle(Pt a,Pt b,Pt c){//三個不共線點的外接圓
+Circle circumcircle(Pt a,Pt b,Pt c){//三不共線點外接圓
     Pt u=b-a,v=c-a;
     ld d=2*(u^v);
     if(sgn(d)==0){
@@ -12,11 +12,10 @@ Circle circumcircle(Pt a,Pt b,Pt c){//三個不共線點的外接圓
     Pt o=a+(perp(u)*norm2(v)-perp(v)*norm2(u))/d;
     return Circle(o,norm(a-o));
 }
-
 Circle mec(vector<Pt> &tbl){ //最小圓覆蓋
     int n=tbl.size();
     mt19937
-    rng(chrono::steady_clock::now().time_since_epoch().count());
+rng(chrono::steady_clock::now().time_since_epoch().count());
     shuffle(tbl.begin(),tbl.end(),rng);
     Circle cir(tbl[0],0);
     for(int i=1;i<n;i++){
