@@ -14,8 +14,8 @@ Circle circumcircle(Pt a,Pt b,Pt c){//三不共線點外接圓
 }
 Circle mec(vector<Pt> &tbl){ //最小圓覆蓋
     int n=tbl.size();
-    mt19937
-rng(chrono::steady_clock::now().time_since_epoch().count());
+    random_device rd;
+    mt19937_64 rng(rd());
     shuffle(tbl.begin(),tbl.end(),rng);
     Circle cir(tbl[0],0);
     for(int i=1;i<n;i++){
