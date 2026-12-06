@@ -1,0 +1,18 @@
+Pt intersect(const Line &a,const Line &b){
+    ld t=((b.s-a.s)^b.v)/(a.v^b.v);
+    return a.s+a.v*t;
+}
+Pt fermat(Pt &a,Pt &b,Pt &c){
+    auto check=[](Pt &o,Pt &a,Pt &b){
+        Pt u=a-o,v=b-o;
+        return atan2(abs(u^v),u*v)*180/acos(-1)>=120;
+    };
+    if(check(a,b,c)) return a;
+    if(check(b,a,c)) return b;
+    if(check(c,a,b)) return c;
+    if(cross(a,b,c)<0) swap(b,c);
+    ld rad=acosl(-1)/3;
+    Pt d=a+rotate(b-a,-rad);
+    Pt e=a+rotate(c-a,rad);
+    return intersect(Line(c,d),Line(b,e));
+}
