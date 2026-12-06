@@ -1,0 +1,18 @@
+Pt geometricMedian(vector<Pt> &tbl){
+    Pt now(0,0);
+    for(auto p:tbl) now=now+p;
+    now=now/tbl.size();
+    for(int t=0;t<10000;t++){
+        Pt nxt(0,0);
+        ld sum=0;
+        for(auto p:tbl){
+            ld d=max(norm(now-p),(ld)1e-12);
+            nxt=nxt+p/d;
+            sum+=1/d;
+        }
+        nxt=nxt/sum;
+        if(norm(nxt-now)<1e-10) return nxt;
+        now=nxt;
+    }
+    return now;
+}
